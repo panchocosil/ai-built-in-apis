@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "AI Built-in Security Reviewer",
+  "version": "0.1.0",
+  "description": "Prototype Chrome extension to inspect pages for endpoints, request shapes, and XSS-related risks.",
+  "action": {
+    "default_title": "AI Built-in Security Reviewer",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}

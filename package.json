@@ -1,0 +1,17 @@
+{
+  "name": "ai-built-in-apis",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Prototype Chrome Extension MV3 to inspect the active tab and surface:",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "acorn": "^8.16.0",
+    "acorn-walk": "^8.3.5"
+  }
+}

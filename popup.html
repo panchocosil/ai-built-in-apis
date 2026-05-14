@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Built-in Security Reviewer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">Chrome Built-in AI security MVP</p>
+        <h1>Review the current tab</h1>
+        <p class="lede">
+          Extract endpoints, candidate <code>curl</code> requests, and XSS-related risks from the active page.
+        </p>
+      </header>
+
+      <section class="controls">
+        <label class="toggle">
+          <input id="use-ai" type="checkbox" checked>
+          <span>Use Chrome AI when available</span>
+        </label>
+        <div class="control-actions">
+          <button id="export-json-btn" class="secondary">Export JSON</button>
+          <button id="export-md-btn" class="secondary">Export Markdown</button>
+          <button id="analyze-btn" class="primary">Analyze Current Tab</button>
+        </div>
+      </section>
+
+      <section class="status-card">
+        <div>
+          <p class="card-label">Status</p>
+          <p id="status-text" class="status-text">Idle</p>
+        </div>
+        <div>
+          <p class="card-label">Chrome AI</p>
+          <p id="ai-status" class="status-text">Checking…</p>
+        </div>
+      </section>
+
+      <section id="summary" class="summary hidden"></section>
+
+      <nav class="tabs" aria-label="Result views">
+        <button class="tab active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="endpoints">Endpoints</button>
+        <button class="tab" data-tab="watchlist">Watchlist</button>
+        <button class="tab" data-tab="ambiguous">Ambiguous</button>
+        <button class="tab" data-tab="xss">XSS</button>
+        <button class="tab" data-tab="raw">Raw</button>
+      </nav>
+
+      <section id="panel-overview" class="panel"></section>
+      <section id="panel-endpoints" class="panel hidden"></section>
+      <section id="panel-watchlist" class="panel hidden"></section>
+      <section id="panel-ambiguous" class="panel hidden"></section>
+      <section id="panel-xss" class="panel hidden"></section>
+      <section id="panel-raw" class="panel hidden"></section>
+    </main>
+
+    <script type="module" src="src/popup.js"></script>
+  </body>
+</html>
